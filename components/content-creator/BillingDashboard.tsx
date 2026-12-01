@@ -82,12 +82,14 @@ export const BillingDashboard = ({ session, onViewChange, onToggleSidebar }: any
                             Learn how credits are charged
                         </button>
                     </div>
-                    <button 
-                        onClick={() => onViewChange('creator-pricing')}
-                        className="w-full md:w-auto px-8 py-4 bg-yellow-600 text-white font-black rounded-xl hover:bg-yellow-500 transition shadow-lg shadow-yellow-600/20 uppercase tracking-widest"
-                    >
-                        Add Credits
-                    </button>
+                    <div className="w-full md:w-auto md:max-w-xs px-5 py-4 bg-black/60 border border-white/10 rounded-2xl flex flex-col gap-1">
+                        <span className="text-[11px] font-black uppercase tracking-widest text-zinc-300">
+                            Credit Payments Closed
+                        </span>
+                        <p className="text-xs text-zinc-500 leading-relaxed">
+                            Crappik is no longer accepting credit payments. You can still use your remaining balance.
+                        </p>
+                    </div>
                 </div>
 
                 {/* Active Credit Lots */}

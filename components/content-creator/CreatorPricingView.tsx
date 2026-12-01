@@ -1,20 +1,7 @@
 
 import React from 'react';
-import { createCheckoutSession } from '../../frontend-api';
-import { CreatorPricingCards } from './CreatorPricingCards';
 
 export const CreatorPricingView = ({ onViewChange }: any) => {
-    
-    const handlePurchase = async (productId: string) => {
-        try {
-            const { checkout_url } = await createCheckoutSession(productId);
-            window.location.href = checkout_url;
-        } catch (e) {
-            console.error(e);
-            alert("Failed to initiate checkout");
-        }
-    };
-
     return (
         <div className="flex-1 h-full overflow-y-auto bg-black p-6 md:p-12 flex flex-col items-center">
             <div className="w-full max-w-6xl">
@@ -26,12 +13,20 @@ export const CreatorPricingView = ({ onViewChange }: any) => {
                     Back to Dashboard
                 </button>
 
-                <h1 className="text-4xl font-black text-white mb-12 text-center uppercase tracking-tighter">Get Credits</h1>
-
-                <CreatorPricingCards 
-                    onAction={handlePurchase} 
-                    actionLabel="Buy Pack" 
-                />
+                <div className="max-w-xl mx-auto mt-12 bg-zinc-900 border border-white/10 rounded-3xl p-8 md:p-10 text-center">
+                    <h1 className="text-3xl font-black text-white mb-4 uppercase tracking-tighter">
+                        Credit Payments Closed
+                    </h1>
+                    <p className="text-sm text-zinc-400 leading-relaxed mb-8">
+                        Crappik is no longer accepting credit payments. Any existing credits in your account remain available to use.
+                    </p>
+                    <button
+                        onClick={() => onViewChange('billing')}
+                        className="px-6 py-3 bg-white text-black font-black rounded-xl hover:bg-zinc-200 transition uppercase tracking-widest text-xs"
+                    >
+                        Return to Dashboard
+                    </button>
+                </div>
             </div>
         </div>
     );

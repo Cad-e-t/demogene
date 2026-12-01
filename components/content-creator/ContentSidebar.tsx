@@ -83,7 +83,7 @@ export const ContentSidebar: React.FC<Props> = ({ currentView, setView, onNaviga
                                 onClick={() => navigate('billing')}
                                 className="text-[10px] font-black uppercase tracking-widest text-zinc-500 hover:text-yellow-500 transition-colors flex items-center gap-1"
                              >
-                                Add more <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                                View balance <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                              </button>
                          </div>
                      </div>

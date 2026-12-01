@@ -37,14 +37,12 @@ const MinimalPack: React.FC<MinimalPackProps> = ({ title, level, price, credits,
         </div>
 
         <button 
-            onClick={onAction}
-            className={`px-5 py-2.5 rounded-xl font-black uppercase tracking-widest text-[10px] transition-all shadow-md active:scale-95 flex items-center gap-1.5 ${isPopular ? 'bg-yellow-600 text-black hover:bg-yellow-500' : 'bg-white/10 text-white hover:bg-white/20 border border-white/5'}`}
+            type="button"
+            disabled
+            aria-disabled="true"
+            className="px-5 py-2.5 rounded-xl font-black uppercase tracking-widest text-[10px] flex items-center gap-1.5 bg-white/5 text-zinc-500 border border-white/5 cursor-not-allowed opacity-60"
         >
-            <span className="hidden sm:inline">{buttonLabel}</span>
-            <span className="sm:hidden">Buy</span>
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+            <span>Unavailable</span>
         </button>
     </div>
 );
@@ -57,6 +55,11 @@ interface CreatorPricingCardsProps {
 export const CreatorPricingCards: React.FC<CreatorPricingCardsProps> = ({ onAction, actionLabel }) => {
     return (
         <div className="w-full max-w-4xl mx-auto flex flex-col gap-10">
+            <div className="bg-black/60 border border-white/10 rounded-2xl px-6 py-4 text-center">
+                <p className="text-xs font-bold uppercase tracking-widest text-zinc-300">
+                    Crappik is no longer accepting credit payments.
+                </p>
+            </div>
             {/* Starter Creator Section */}
             <div>
                 <div className="flex items-center gap-3 mb-5 pl-2">
