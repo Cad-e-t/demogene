@@ -82,12 +82,15 @@ export const BillingDashboard = ({ session, onViewChange, onToggleSidebar }: any
                             Learn how credits are charged
                         </button>
                     </div>
-                    <div className="w-full md:w-auto md:max-w-xs px-5 py-4 bg-black/60 border border-white/10 rounded-2xl flex flex-col gap-1">
-                        <span className="text-[11px] font-black uppercase tracking-widest text-zinc-300">
+                    <div className="w-full md:w-auto md:max-w-md px-5 py-4 bg-black/60 border border-white/10 rounded-2xl flex flex-col gap-1.5">
+                        <span className="text-[11px] font-black uppercase tracking-widest text-yellow-500">
                             Credit Payments Closed
                         </span>
-                        <p className="text-xs text-zinc-500 leading-relaxed">
-                            Crappik is no longer accepting credit payments. You can still use your remaining balance.
+                        <p className="text-xs text-zinc-300 leading-relaxed">
+                            Crappik is transitioning to a revised video creation product and will soon discontinue the current service, so we are no longer accepting credit payments.
+                        </p>
+                        <p className="text-xs text-zinc-400 leading-relaxed">
+                            Existing credits remain available for use until <span className="text-zinc-200 font-semibold">1st January 2027</span>, after which they will expire.
                         </p>
                     </div>
                 </div>
