@@ -228,6 +228,7 @@ export const ContentDashboard = ({
 
   // Pricing Overlay State
   const [showPricingModal, setShowPricingModal] = useState(false);
+  const [isBannerDismissed, setIsBannerDismissed] = useState(false);
 
   // Image Count Estimation Logic
   const sentenceCount = React.useMemo(() => {
@@ -854,6 +855,33 @@ export const ContentDashboard = ({
 
         {/* Header */}
         <div className="w-full mt-20 md:mt-16 flex flex-col items-center">
+          {/* Service Transition Notification Banner */}
+          {!isBannerDismissed && (
+            <div className="w-full max-w-3xl px-4 md:px-8 mb-5 z-20">
+              <div className="w-full rounded-2xl bg-zinc-900/90 border border-yellow-500/30 px-4 py-3.5 md:px-5 md:py-4 flex items-start justify-between gap-3 shadow-lg">
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 rounded-full bg-yellow-500 mt-1.5 shrink-0" />
+                  <div className="space-y-1">
+                    <p className="text-[11px] font-black uppercase tracking-widest text-yellow-500">
+                      Service Transition & Credit Notice
+                    </p>
+                    <p className="text-xs text-zinc-300 leading-relaxed">
+                      Crappik is transitioning to a revised video creation product and will soon discontinue the current service, so we are no longer accepting credit payments. Existing credits remain available for use until <span className="text-white font-semibold">1st January 2027</span>, after which they will expire.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsBannerDismissed(true)}
+                  aria-label="Dismiss notice"
+                  className="text-zinc-500 hover:text-white p-1 rounded-lg hover:bg-white/5 transition-colors shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* Prompt Box Section */}
           <div className="w-full max-w-3xl px-4 md:px-8 mb-12 flex flex-col items-center justify-center z-20">
             <div
