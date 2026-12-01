@@ -858,11 +858,11 @@ export const ContentDashboard = ({
           {/* Service Transition Notification Banner */}
           {!isBannerDismissed && (
             <div className="w-full max-w-3xl px-4 md:px-8 mb-5 z-20">
-              <div className="w-full rounded-2xl bg-zinc-900/90 border border-yellow-500/30 px-4 py-3.5 md:px-5 md:py-4 flex items-start justify-between gap-3 shadow-lg">
+              <div className="w-full rounded-2xl bg-zinc-900/90 border border-red-500/40 px-4 py-3.5 md:px-5 md:py-4 flex items-start justify-between gap-3 shadow-lg">
                 <div className="flex items-start gap-3">
-                  <div className="w-2 h-2 rounded-full bg-yellow-500 mt-1.5 shrink-0" />
+                  <div className="w-2 h-2 rounded-full bg-red-500 mt-1.5 shrink-0" />
                   <div className="space-y-1">
-                    <p className="text-[11px] font-black uppercase tracking-widest text-yellow-500">
+                    <p className="text-[11px] font-black uppercase tracking-widest text-red-500">
                       Service Transition & Credit Notice
                     </p>
                     <p className="text-xs text-zinc-300 leading-relaxed">
