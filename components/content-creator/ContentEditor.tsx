@@ -741,97 +741,18 @@ export const ContentEditor = ({ session, project, initialSegments, onBack, onCom
     const togglePlay = () => setIsPlaying(!isPlaying);
     const handleTimeUpdate = (t: number) => setCurrentTime(t);
     
-    const handleAnimate = async (segmentId: string, model: 'fast' | 'ultra' = 'fast') => {
-        const seg = segments.find((s: any) => s.id === segmentId);
-        if (!seg || !seg.image_url) return;
-        
-        setIsAnimating(true);
-        setErrorMessage(null);
-        setShowAnimateMenu(false);
-        try {
-            const { videoUrl } = await generateVideoSegment(segmentId, seg.image_url, animationPrompt, model);
-            
-            // Update segments state
-            setSegments((prev: any[]) => prev.map(s => s.id === segmentId ? { ...s, image_url: videoUrl } : s));
-            
-            // Persist segment update (animation_prompt might have changed)
-            await supabase.from('content_segments').update({ animation_prompt: animationPrompt }).eq('id', segmentId);
-
-            setNotification({
-                message: "Magic! Video generated successfully.",
-                type: 'success'
-            });
-            setTimeout(() => setNotification(null), 4000);
-            
-        } catch (e: any) {
-            console.error("Animation failed");
-            const friendlyError = sanitizeErrorMsg(e, "We encountered a technical issue generating the video. Please try again.");
-            if (friendlyError.includes("Insufficient credits")) {
-                setShowPricingModal(true);
-            } else {
-                setErrorMessage(friendlyError);
-                setNotification({
-                    message: friendlyError,
-                    type: 'error'
-                });
-                setTimeout(() => setNotification(null), 6000);
-            }
-        } finally {
-            setIsAnimating(false);
-        }
+    const handleAnimate = async (_segmentId: string, _model: 'fast' | 'ultra' = 'fast') => {
+        return;
     };
     
     const handleAnimateAllClick = () => {
-        const unAnimatedSegments = segments.filter((seg: any) => seg.image_url && !seg.image_url.toLowerCase().endsWith('.mp4'));
-        if (unAnimatedSegments.length > 0) {
-            const costPerSec = 5;
-            const cost = unAnimatedSegments.reduce((acc: number, seg: any) => {
-                const idx = segments.findIndex((s: any) => s.id === seg.id);
-                const rawDur = segmentDurations[idx] || 4;
-                const rounded = Math.round(rawDur);
-                let finalDur = 2;
-                if (rounded === 3 || rounded === 4) finalDur = 2;
-                else if (rounded === 5) finalDur = 3;
-                else if (rounded === 6 || rounded === 7) finalDur = 4;
-                else if (rounded === 8 || rounded === 9) finalDur = 5;
-                else if (rounded === 10 || rounded === 11) finalDur = 6;
-                else if (rounded > 11) finalDur = 7;
-                else finalDur = 2;
-                return acc + (finalDur * costPerSec);
-            }, 0);
-            
-            setConfirmAnimateAll({
-                show: true,
-                cost: cost,
-                count: unAnimatedSegments.length,
-                model: 'ultra'
-            });
-        }
         setShowAnimateAllMenu(false);
+        return;
     };
 
     const confirmAnimateAllAction = async () => {
         setConfirmAnimateAll({ show: false, cost: 0, count: 0, model: 'ultra' });
-        setIsAnimatingAll(true);
-        setLocalProject((prev: any) => ({ ...prev, render_status: 'Animating' }));
-        try {
-            await animateAllSegments(project.id, session.user.id);
-            setNotification({ message: 'Batch animation completely processed.', type: 'success' });
-            setTimeout(() => setNotification(null), 4000);
-        } catch (e: any) {
-            console.error("Animate All failed");
-            const friendlyError = sanitizeErrorMsg(e, "We encountered a technical issue with batch animation. Please try again.");
-            if (friendlyError.includes("Insufficient credits")) {
-                setShowPricingModal(true);
-            } else {
-                setErrorMessage(friendlyError);
-                setNotification({ message: friendlyError, type: 'error' });
-                setTimeout(() => setNotification(null), 6000);
-            }
-            setLocalProject((prev: any) => ({ ...prev, render_status: 'ready' }));
-        } finally {
-            setIsAnimatingAll(false);
-        }
+        return;
     };
 
     // Config Panel State
@@ -1508,11 +1429,14 @@ export const ContentEditor = ({ session, project, initialSegments, onBack, onCom
                                             Edit
                                         </button>
                                         <button 
+                                            type="button"
+                                            disabled
+                                            aria-disabled="true"
+                                            title="Animate images is currently disabled"
                                             onClick={(e) => {
                                                 e.stopPropagation();
-                                                setAnimatingSegmentId(seg.id);
                                             }} 
-                                            className="flex items-center gap-2 px-3 py-1.5 bg-black border border-white/10 hover:bg-zinc-900 rounded-lg text-[10px] font-bold text-zinc-200 transition"
+                                            className="flex items-center gap-2 px-3 py-1.5 bg-black border border-white/10 rounded-lg text-[10px] font-bold text-zinc-500 opacity-40 cursor-not-allowed transition"
                                         >
                                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                             Animate
@@ -1529,21 +1453,14 @@ export const ContentEditor = ({ session, project, initialSegments, onBack, onCom
                         
                         <div className="shrink-0 pt-4 pb-4 px-4 md:px-6 md:pb-6 border-t border-white/10 bg-black relative">
                             <button
-                                onClick={() => handleAnimateAllClick()}
-                                disabled={isAnimatingAll || localProject.render_status === 'Animating' || segments.filter((seg: any) => seg.image_url && !seg.image_url.toLowerCase().endsWith('.mp4')).length === 0}
-                                className="w-full py-3 bg-yellow-500 text-black text-sm font-bold rounded-xl hover:bg-yellow-400 disabled:opacity-50 transition shadow-sm flex items-center justify-center gap-2"
+                                type="button"
+                                disabled
+                                aria-disabled="true"
+                                title="Animate images is currently disabled"
+                                className="w-full py-3 bg-yellow-500/30 text-zinc-400 text-sm font-bold rounded-xl opacity-50 cursor-not-allowed transition shadow-sm flex items-center justify-center gap-2"
                             >
-                                {isAnimatingAll || localProject.render_status === 'Animating' ? (
-                                    <>
-                                        <div className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin"></div>
-                                        Animating...
-                                    </>
-                                ) : (
-                                    <>
-                                        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2Z"/></svg>
-                                        Animate All
-                                    </>
-                                )}
+                                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2Z"/></svg>
+                                Animate All
                             </button>
                         </div>
                     </div>
@@ -2382,21 +2299,13 @@ export const ContentEditor = ({ session, project, initialSegments, onBack, onCom
                                                     </div>
                                                     <div className="flex items-center gap-3 relative">
                                                         <button 
-                                                            onClick={isAnimating || !animationPrompt ? undefined : () => handleAnimate(animatingSegmentId!)}
-                                                            disabled={isAnimating || !animationPrompt}
-                                                            className="flex-1 h-12 bg-white text-black font-bold rounded-xl hover:bg-zinc-200 transition flex items-center justify-center gap-2 disabled:opacity-50 relative"
+                                                            type="button"
+                                                            disabled
+                                                            aria-disabled="true"
+                                                            className="flex-1 h-12 bg-white/10 text-zinc-400 font-bold rounded-xl transition flex items-center justify-center gap-2 opacity-50 cursor-not-allowed relative"
                                                         >
-                                                            {isAnimating ? (
-                                                                <>
-                                                                    <div className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
-                                                                    Magic in progress...
-                                                                </>
-                                                            ) : (
-                                                                <>
-                                                                    Animate with AI
-                                                                    <div className="text-[10px] bg-black/10 px-1.5 py-0.5 rounded ml-2 font-mono text-black/60">{animationCost} credits</div>
-                                                                </>
-                                                            )}
+                                                            Animate with AI
+                                                            <div className="text-[10px] bg-black/20 px-1.5 py-0.5 rounded ml-2 font-mono text-zinc-400">Disabled</div>
                                                         </button>
                                                     </div>
                                                     {errorMessage && (
